@@ -1,0 +1,76 @@
+---
+import Header from "../../components/Header.astro";
+import Favicons from "../../components/Favicons.astro";
+import LeagueFooter from "../../components/LeagueFooter.astro";
+import LeagueSchedule from "../../components/LeagueSchedule.astro";
+import { getMatchesData } from "../../lib/data.server";
+import { LEAGUES, LEAGUE_ALIASES, getLeague, type LeagueSlug } from "../../lib/leagues";
+import { canonicalUrl } from "../../lib/site";
+
+export function getStaticPaths() {
+  return [
+    ...LEAGUES.map((league) => ({
+      params: { slug: league.slug },
+      props: { leagueSlug: league.slug, redirectTo: null as LeagueSlug | null }
+    })),
+    ...Object.entries(LEAGUE_ALIASES).map(([alias, target]) => ({
+      params: { slug: alias },
+      props: { leagueSlug: target, redirectTo: target as LeagueSlug | null }
+    }))
+  ];
+}
+
+const { leagueSlug, redirectTo } = Astro.props as { leagueSlug: LeagueSlug; redirectTo: LeagueSlug | null };
+
+if (redirectTo) {
+  return Astro.redirect(`/league/${redirectTo}/`, 301);
+}
+
+const league = getLeague(leagueSlug);
+const { matches } = await getMatchesData();
+const leagueMatches = matches.filter((match) => match.leagueSlug === league.matchLeague);
+const path = `/league/${league.slug}/`;
+const canonical = canonicalUrl(path);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{league.title}</title>
+  <meta name="description" content={league.metaDescription}>
+  <meta name="keywords" content={league.keywords}>
+  <meta property="og:title" content={league.title}>
+  <meta property="og:description" content={league.metaDescription}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MethStreams" />
+  <meta property="og:url" content={canonical}>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href={canonical}>
+  <Favicons />
+  <link rel="stylesheet" href="/assets/css/index.css">
+  <link rel="stylesheet" href="/assets/css/watch.css">
+</head>
+<body>
+
+<Header variant="league" />
+
+<div class="container">
+  <div class="main">
+    <h1>{league.h1}</h1>
+<center><p>💡 Live links are added 1 hour before each event Start</p></center>
+<center><p style="color:red;text-align: center;">
+<h3>Please join our discord:<a style="text-decoration: none;" title="discord" href="https://discord.gg/qMa9vEshk" target="_blank" rel="nofollow noopener"> Discord Server</a>
+</h3></p></center>
+<LeagueSchedule league={league.matchLeague} matches={leagueMatches} />
+  </div>
+  </div>
+<div class="container">
+  <aside class="sidebar">
+{league.article && (<div class="league-article" set:html={league.article}></div>)}
+  </aside>
+</div>
+<LeagueFooter />
+</body>
+</html>

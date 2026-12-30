@@ -1,0 +1,91 @@
+---
+import Header from "../components/Header.astro";
+import Favicons from "../components/Favicons.astro";
+import { SITE } from "../lib/site";
+
+const canonical = `${SITE.url}/404.html`;
+const year = new Date().getFullYear();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found (404) | MethStreams</title>
+  <meta name="description" content="The page you requested could not be found. Browse the MethStreams league pages for live and upcoming sports streams.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href={canonical}>
+  <Favicons />
+  <link rel="stylesheet" href="/assets/css/index.css">
+  <link rel="stylesheet" href="/assets/css/watch.css">
+</head>
+<body>
+
+<Header variant="page" />
+
+<div class="container">
+  <div class="main">
+    <h1>404 — Page Not Found</h1>
+    <p style="text-align:center;">The match may have finished, or the link might be incorrect. Checking the live schedule…</p>
+    <p style="text-align:center;" data-notfound-match hidden>Looking for this match in the live ReedStreams schedule…</p>
+    <p style="text-align:center;">
+      <a href="/">Back to Home</a> ·
+      <a href="/league/nflstreams/">NFL Streams</a> ·
+      <a href="/league/nbastreams/">NBA Streams</a> ·
+      <a href="/league/cfbstreams/">CFB Streams</a> ·
+      <a href="/league/soccerstreams/">Soccer Streams</a> ·
+      <a href="/league/f1streams/">F1 Streams</a>
+    </p>
+  </div>
+</div>
+
+<footer style="background:#0a0a0a; padding:20px 0; text-align:center; color:#aaa; font-size:0.9rem; margin-top:40px; border-top:1px solid #333;">
+  <div style="max-width:900px; margin:auto; padding:0 20px;">
+    <p>&copy; {year} MethStreams.ms. All rights reserved.</p>
+  </div>
+</footer>
+
+<script is:inline>
+  function toggleMenu() {
+    const menu = document.getElementById("toolbarMenu");
+    menu.classList.toggle("show");
+  }
+</script>
+<script>
+  import { fetchLiveMatches, fetchSnapshotMatches } from "../lib/client-data";
+  import type { Match } from "../lib/normalize";
+  import { matchPath } from "../lib/slug";
+
+  // Recovery for /stream/... links whose static page was not built yet (late
+  // additions, reschedules or delayed builds). The live schedule is checked,
+  // then the build snapshot, and the visitor is forwarded to the fallback
+  // player; built pages never reach 404.
+  const note = document.querySelector<HTMLElement>("[data-notfound-match]");
+  if (/^\/stream\//u.test(window.location.pathname)) {
+    if (note) note.hidden = false;
+    const wanted = window.location.pathname.endsWith("/")
+      ? window.location.pathname
+      : `${window.location.pathname}/`;
+    void (async () => {
+      let match: Match | undefined;
+      try {
+        const live = await fetchLiveMatches(9000);
+        match = live.find((item) => matchPath(item) === wanted);
+      } catch {
+        // Fall through to the build snapshot below.
+      }
+      if (!match) {
+        const snapshot = await fetchSnapshotMatches();
+        match = snapshot.find((item) => matchPath(item) === wanted);
+      }
+      if (match) {
+        window.location.replace(`/watch/?id=${encodeURIComponent(match.id)}`);
+      } else if (note) {
+        note.textContent = "This match is no longer listed in the live schedule.";
+      }
+    })();
+  }
+</script>
+</body>
+</html>

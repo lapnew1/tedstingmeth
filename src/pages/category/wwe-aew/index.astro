@@ -1,0 +1,106 @@
+---
+import Header from "../../../components/Header.astro";
+import Favicons from "../../../components/Favicons.astro";
+import { SITE } from "../../../lib/site";
+
+const ga = SITE.googleAnalyticsId;
+const year = new Date().getFullYear();
+const canonical = `${SITE.url}/category/wwe-aew/`;
+
+const cards: [string, string, string, string][] = [
+  ["/league/wwestreams/", "/assets/external/647d49160237.png", "WWE logo", "WWE Streams"],
+  ["/league/tna/", "/assets/external/b76a187a1a99.png", "TNA logo", "TNA Streams"],
+  ["/league/aew/", "/assets/external/94682ddfd165.png", "AEW logo", "AEW Streams"]
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MethStreams – WWE/AEW Streams</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+  <meta property="og:title" content="">
+  <meta property="og:description" content="">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <meta property="og:url" content={canonical}>
+  <link rel="canonical" href={canonical}>
+  <Favicons />
+  <link rel="stylesheet" href="/assets/css/index.css">
+  <link rel="stylesheet" href="/assets/css/watch.css">
+</head>
+<body>
+
+<Header variant="page" />
+
+<div class="container">
+  <div class="main">
+    <h1>Sports Schedule</h1>
+
+    {cards.map(([href, img, alt, title]) => (
+      <a class="card" href={href}>
+        <div class="card-left">
+          <img src={img} alt={alt}>
+          <div class="card-content">
+            <div class="card-title">{title}</div>
+            <div class="card-subtitle">Click to view all games</div>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>
+
+<div class="container">
+  <aside class="sidebar">
+    <div class="category-article">
+<h2><b>What can I watch here?</b></h2>
+<p>You can watch WWE stream and AEW. We cover all kind of cage fighting like WWE Raw, WWE Friday Night Smackdown, AEW Dynamite, AEW Rampage, AEW PPV, Wrestlemania, Money In The Bank, SummerSlam, Extreme Rules and more. And of course we bring you all the WWE PPV.<br/>
+</p>
+
+<h2><b>How can I watch Free WWE or AEW Streams?</b></h2>
+<p>On this page you can see a list of events. Everything is listed by date and time. Scroll down the page and choose what you want to see and click on the Watch Now button. A new page opens on your browser with a screen. Simply click the play icon in the middle of the screen, then wait a second or two for the video to load. After a minute a chat will also open and you can talk with other WWE/AEW lovers or you can close the chat at any time. The screen can be maximized in the bottom right corner. Whatever device you watch on, whatever the size of the screen or wherever you are, we promise you great HD quality every time. And remember, you can click on the menu icon on the top right of the page and choose a category for more great live HD sport streams.</p>
+
+</div>
+    <h3>About methstreams</h3>
+    <p>
+      <strong>Methstreams</strong> brings you the best in <strong>WWE/AEW live streaming</strong> — fast, free, and in stunning <strong>HD quality</strong>. 
+      No subscriptions, no ads, just instant access to every <strong>WWE/AEW game</strong> on any device. 
+      From regular season matchups to championship clashes, <em>watch all the action unfold live</em> with zero interruptions. 
+      Trust Soccerdoge to be your reliable source for Crackstreams <strong>WWE/AEW streams</strong> — anytime, anywhere.
+    </p>
+  </aside>
+</div>
+
+<footer style="background:#0a0a0a; padding:20px 0; text-align:center; color:#aaa; font-size:0.9rem; margin-top:40px; border-top:1px solid #333;">
+  <div style="max-width:900px; margin:auto; padding:0 20px;">
+    <p>&copy; {year} Methstreams.ac. All rights reserved.</p>
+    <p>
+      
+    </p>
+    <p>Powered by Methstreams.ac</p>
+  </div>
+  {ga && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
+      <script is:inline define:vars={{ ga }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', ga);
+      </script>
+    </>
+  )}
+</footer>
+
+<script is:inline>
+  function toggleMenu() {
+    const menu = document.getElementById("toolbarMenu");
+    menu.classList.toggle("show");
+  }
+</script>
+</body>
+</html>

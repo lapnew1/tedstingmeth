@@ -1,0 +1,92 @@
+---
+import Header from "../../components/Header.astro";
+import Favicons from "../../components/Favicons.astro";
+import { canonicalUrl } from "../../lib/site";
+
+const path = "/watch/";
+const year = new Date().getFullYear();
+const canonical = canonicalUrl(path);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Watch Live Match | MethStreams</title>
+  <meta name="description" content="Live fallback player for MethStreams matches that were added or changed after the latest page build.">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:url" content={canonical}>
+  <link rel="canonical" href={canonical}>
+  <Favicons />
+  <link rel="stylesheet" href="/assets/css/watch.css">
+  <style is:inline>
+    .link-selector a {
+      margin-right: 10px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: #333;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+    .link-selector a.active {
+      background: #5791ff !important;
+      font-weight: bold;
+    }
+    .placeholder-logo {
+      width: 80px; height: 80px; background: #444; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+    }
+    .player-note {
+      color: #ddd;
+      padding: 12px 0 0 0;
+      margin: 0;
+    }
+  </style>
+  <script is:inline async src="https://platform-api.sharethis.com/js/sharethis.js#property=688acbcd2267bb153a8cfdd3&product=sop"></script>
+</head>
+<body>
+
+<Header variant="page" />
+
+<div id="watchRoot" data-watch-root>
+  <div class="match-title">
+    <h1>Loading match…</h1>
+  </div>
+  <div class="player-container">
+    <div id="videoPlayer" class="iframe-placeholder">
+      <div class="spinner"></div>
+      <p>Loading stream...</p>
+    </div>
+  </div>
+</div>
+
+<footer style="background:#0a0a0a; padding:20px 0; text-align:center; color:#aaa; font-size:0.9rem; margin-top:40px; border-top:1px solid #333;">
+  <div style="max-width:900px; margin:auto; padding:0 20px;">
+    <p>&copy; {year} MethStreams.ms. All rights reserved.</p>
+    <p>
+      <a href="/" style="color:#aaa; margin:0 10px;">MethStreams</a>
+      <a href="/" style="color:#aaa; margin:0 10px;">MethStreams MMA</a>
+      <a href="/" style="color:#aaa; margin:0 10px;">MethStreams UFC</a>
+      <a href="/" style="color:#aaa; margin:0 10px;">MMA Streams</a>
+      <a href="/" style="color:#aaa; margin:0 10px;">MethStreams NBA</a>
+      <a href="/" style="color:#aaa; margin:0 10px;">MethStreams NFL</a>
+      <a href="/" style="color:#aaa; margin:0 10px;">NFL Streams</a>
+    </p>
+  </div>
+</footer>
+
+<script is:inline>
+  function toggleMenu() {
+    const menu = document.getElementById("toolbarMenu");
+    menu.classList.toggle("show");
+  }
+</script>
+<script>
+  import { initWatchPage } from "../../scripts/watch";
+  initWatchPage();
+</script>
+</body>
+</html>

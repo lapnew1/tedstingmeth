@@ -1,0 +1,196 @@
+---
+import Header from "../components/Header.astro";
+import Favicons from "../components/Favicons.astro";
+import { SITE } from "../lib/site";
+
+const ga = SITE.googleAnalyticsId;
+const year = new Date().getFullYear();
+const canonical = `${SITE.url}/`;
+const title = "MethStreams - MMA, NFL, NBA, NHL, WWE | CrackStreams 2.0";
+const description =
+  "Get EVERY free streams live sports reddit in HD for UFC / MMA Streams, WWE/AEW, MLB, NBA, Soccer, Boxing PPV, NFL Streams and get to watch it for free! Alternative CrackStreams";
+const keywords =
+  "methstreams, methstream nba, methstreams cfb, crackstreams, meth streams, amethstreams, nbastreams, methstreams nba, nflstreams, methstreams nfl, methstreams mma, mmastreams, methstreams boxing, boxingstreams, free live streams, sports live, sports in hd, watch mma ppv free, mma live streams, boxing live streams, crackstreams, crackstreams alternative, mmastreams reddit, boxingstreams reddit, watch ufc ppv free, ufc streams, ufcstreams reddit, nba streams xyz, nbastreams xyz";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: `${SITE.url}/`,
+      name: "MethStreams",
+      inLanguage: "en",
+      description,
+      publisher: { "@id": `${SITE.url}/#organization` }
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
+      name: "MethStreams",
+      url: `${SITE.url}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE.url}/img/meth.png`,
+        width: 512,
+        height: 512
+      },
+      sameAs: ["https://www.facebook.com/methstreams", "https://twitter.com/methstreams"]
+    }
+  ]
+};
+
+type Card = { href: string; img: string; alt: string; title: string };
+
+const sportsCards: Card[] = [
+  { href: "/league/nflstreams/", img: "/assets/external/901df2aac396.png", alt: "NFL logo", title: "NFL Streams" },
+  { href: "/league/nbastreams/", img: "/assets/external/7baee403ff71.png", alt: "NBA logo", title: "NBA Streams" },
+  { href: "/league/mlbstreams/", img: "/assets/external/340fbc139821.png", alt: "MLB logo", title: "MLB Streams" },
+  { href: "/league/wnbastreams11/", img: "/assets/external/c5d7a478be95.png", alt: "WNBA logo", title: "WNBA Streams" },
+  { href: "/league/mmastreams1/", img: "/assets/external/651101b21528.png", alt: "MMA logo", title: "MMA Streams" },
+  { href: "/league/boxingstreams/", img: "/assets/external/2546e42bf86c.png", alt: "Boxing logo", title: "Boxing Streams" },
+  { href: "/league/cfbstreams/", img: "/assets/external/a01740bb1d72.png", alt: "CFB logo", title: "CFB Streams" },
+  { href: "/league/nhlstreams66/", img: "/assets/external/38b890543477.png", alt: "NHL logo", title: "NHL Streams" },
+  { href: "/league/ncaab/", img: "/assets/external/76db29b5db07.png", alt: "NCAAB logo", title: "NCAAB Streams" }
+];
+
+const wrestlingCards: Card[] = [
+  { href: "/league/wwestreams/", img: "/assets/external/647d49160237.png", alt: "WWE logo", title: "WWE Streams" },
+  { href: "/league/tna/", img: "/assets/external/b76a187a1a99.png", alt: "TNA logo", title: "TNA Streams" },
+  { href: "/league/aew/", img: "/assets/external/94682ddfd165.png", alt: "AEW logo", title: "AEW Streams" }
+];
+
+const footerLinks: [string, string][] = [
+  ["/", "MethStreams"],
+  ["/", "MethStreams dad"],
+  ["/", "MethStreams MMA"],
+  ["/", "MethStreams NFL"],
+  ["/", "CrackStreams"],
+  ["/league/nflstreams/", "NFL Streams"],
+  ["/league/mmastreams1/", "MMA Streams"]
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="keywords" content={keywords}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MethStreams NFLRedzone" />
+  <meta property="og:image" content={`${SITE.url}/img/meth.png`}>
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:width" content="512">
+  <meta name="robots" content="index, follow">
+  <meta property="og:url" content={canonical}>
+  <link rel="canonical" href={canonical}>
+  <Favicons />
+  <link rel="stylesheet" href="/assets/css/index.css">
+  <link rel="stylesheet" href="/assets/css/watch.css">
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+</head>
+<body>
+
+<Header variant="home" />
+
+<div class="container">
+  <div class="main">
+    <h1> Welcome to MethStreams</h1>
+<p style="text-align: center;">MethStreams: Your #1 Source for Live Sports Streams</p>
+
+<p style="text-align: center;">So our domain name <b>MethStreams.gs </b>has been locked down by our domain provider. The new site is <b> MethStreams.gy </b> we will see what can be done but its most likely gone. Please spread the link to provide visibility on search engines</p>
+<center><p style="color:red;text-align: center;">
+<h3> Our old Discord server got banned. Please join the new Server:<a style="text-decoration: none;" title="discord" href="https://discord.gg/qMa9vEshk" target="_blank" rel="nofollow noopener"> Discord Server</a>
+</h3></p></center>
+
+      <h2> Sports Streams and Schedule</h2>
+      {sportsCards.map((card) => (
+        <a class="card" href={card.href}>
+          <div class="card-left">
+            <img src={card.img} alt={card.alt}>
+            <div class="card-content">
+              <div class="card-title">{card.title}</div>
+              <div class="card-subtitle">Click to view all games</div>
+            </div>
+          </div>
+        </a>
+      ))}
+
+      <h2> Sports Streams and Schedule</h2>
+      {wrestlingCards.map((card) => (
+        <a class="card" href={card.href}>
+          <div class="card-left">
+            <img src={card.img} alt={card.alt}>
+            <div class="card-content">
+              <div class="card-title">{card.title}</div>
+              <div class="card-subtitle">Click to view all games</div>
+            </div>
+          </div>
+        </a>
+      ))}
+  </div>
+  </div>
+
+<div class="container">
+  <aside class="sidebar">
+<h2>About MethStreams</h2>
+<p><b>MethStreams</b> UFC is a free streaming website that provides live streams of various sports events, including popular leagues and competitions like the NFL, NBA, MMA, Soccer, F1, Boxing, CFB, MLB, UFC, and more. Similar to other sites like CrackStreams, MethStreams offers unauthorized streams of sporting events without requiring a subscription or payment. Here's what you need to know about MethStreams:</p>
+
+ <p>Methstreams.ac: Watch Live Sports and Television online Streaming <b>MethStreams UFC </b>  Entertainment from Top TV Channels like NFL Redzone Live Stream, ABC, CBS, ESPN, ESPN2, NBC, Animal Planet, AXN, BBC, ITV, CNN, DAZN, The CW, Discovery Channel, ESPN USA, Eurosport, FOX, FS1, FX, HBO, MTV, National Geographic, SHOWTIME, Sky Sports, SPIKE, USA Network, TBS, TNT and much more. Watch live Sport like UFC, Boxing, Basketball, NBA, Baseball, MLB, Football, NFL, Tennis ATP and WTA, Premier League, Hockey, NHL, College Football,College Basketball, NCCA, Golf, PGA, Motorsport, NASCAR, Formula 1, Cricket here in live streaming. Always find working live feeds and streams for any sports you love!. We Always do our best to get you the best HD Streams to watch Live Sports Online. Enjoy streaming live Sports and Television. <br/></p>
+
+<h2>Frequently Asked Questions (FAQ)</h2>
+
+<h2>Is MethStreams really free?</h2>
+<p style="font-size:16px; "> Yes, MethStreams offers access to a wide variety of live sports streams, including boxing, MMA, NBA, NFL MLB, F1, Soccer, UFC 335 watch for free CrackStreams! without requiring a subscription or payment. Users can enjoy live streaming of their favorite sports completely free of charge. However, please be aware that, as with many free streaming platforms, MethStreams may feature ads or pop-ups to support the service.</p>
+
+<h2>Do I need to create an account to use MethStreams?</h2>
+
+<p style="font-size:16px; "> No, MethStreams does not require any sign-up or account creation. You can start streaming directly by visiting the site and selecting the event you want to watch. There's no registration process, making it easy to access sports streams instantly.</p>
+
+<h2>How do you watch NFL RedZone?</h2>
+
+<p style="font-size:16px; "> NFL RedZone is a must-watch for football fans, providing live coverage of all the biggest plays and touchdowns from every game on Sunday afternoons. If you're looking to catch all the action, here's how you can watch NFL RedZone on MethStreams:</p>
+
+<p style="font-size:16px; ">You can watch NFL RedZone on MethStreams from any device that supports a web browser, whether it's your computer, tablet, or smartphone. This flexibility allows you to catch the action no matter where you are on game day.</p>
+
+<h2>Where can I stream NFL games for free?</h2>
+
+<p style="font-size:16px; "> <b>MethStreams </b> provides free access to NFL games, including Sunday matchups, Monday Night Football, and Thursday Night Football. You don’t need to sign up or create an account—just visit the site, find the game you want, and start streaming. MethStreams also offers NFL RedZone, which is perfect for catching all the key moments across multiple games.</p>
+  </aside>
+</div>
+
+<footer style="background:#0a0a0a; padding:20px 0; text-align:center; color:#aaa; font-size:0.9rem; margin-top:40px; border-top:1px solid #333;">
+  <div style="max-width:900px; margin:auto; padding:0 20px;">
+    <p>&copy; {year} MethStreams.ms. All rights reserved.</p>
+    <p>
+      {footerLinks.map(([href, label]) => <a href={href} style="color:#aaa; text-decoration:none; margin:0 10px;">{label}</a>)}
+    </p>
+    <p>Powered by MethStreams.mx - Stream your favorite Sports live.</p>
+  </div>
+  {ga && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
+      <script is:inline define:vars={{ ga }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', ga);
+      </script>
+    </>
+  )}
+</footer>
+
+<script is:inline>
+  function toggleMenu() {
+    const menu = document.getElementById("toolbarMenu");
+    menu.classList.toggle("show");
+  }
+</script>
+</body>
+</html>
