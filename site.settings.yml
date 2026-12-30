@@ -1,0 +1,15 @@
+# ============================================================================
+# MethStreams site settings
+# ----------------------------------------------------------------------------
+# Edit this file and commit it to the main branch. GitHub Actions validates it,
+# regenerates CNAME + robots.txt + src/generated/site.json and rebuilds the site.
+#
+# Do not add secrets here: everything in this file ends up in the public site.
+# ============================================================================
+
+# Production hostname only - no https://, no trailing slash and no path.
+domain: methstreamslive.mom
+
+# Google Analytics (gtag.js) measurement ID used on the home and league pages,
+# exactly like the original site. Leave empty ("") to disable analytics.
+google_analytics_id: "G-FPSFZ45B41"
