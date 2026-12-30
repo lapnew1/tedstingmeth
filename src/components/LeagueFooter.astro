@@ -1,0 +1,68 @@
+---
+import { SITE } from "../lib/site";
+
+const ga = SITE.googleAnalyticsId;
+const year = new Date().getFullYear();
+
+const listItems: [string, string][] = [
+  ["/", "Methstreams"],
+  ["/", "Methstreams NBA"],
+  ["/", "Methstreams NHL"],
+  ["/", "Methstreams MMA"],
+  ["/", "Methstreams UFC"],
+  ["/", "Methstreams NFL"],
+  ["/", "Methstreams UFC "],
+  ["/", "CrackStreams"],
+  ["/league/nbastreams/", "NBA Streams"],
+  ["/league/nhlstreams/", "NHL Streams"],
+  ["/league/nflstreams/", "MethStreams NFL"],
+  ["/league/mmastreams1/", "MMA Streams"],
+  ["/", "Boxing Streams"],
+  ["/", "CrackStreams nfl"],
+  ["/league/f1streams/", "F1 streams"],
+  ["/", "Meth Streams"]
+];
+
+const footerLinks: [string, string][] = [
+  ["/", "MethStreams UFC"],
+  ["/", "MethStreams dad"],
+  ["/", "MethStreams MMA"],
+  ["/", "MethStreams NFL"],
+  ["/", "MethStreams UFC 323"],
+  ["/", "CrackStreams"],
+  ["/league/nflstreams/", "NFL Streams"],
+  ["/", "CrackStreams UFC"]
+];
+---
+
+<center>
+<h4>
+<b>Meth Streams will ALWAYS provide free live streaming:</b><br/><br/>
+{listItems.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+</h4></center>
+<footer style="background:#0a0a0a; padding:20px 0; text-align:center; color:#aaa; font-size:0.9rem; margin-top:40px; border-top:1px solid #333;">
+  <div style="max-width:900px; margin:auto; padding:0 20px;">
+    <p>&copy; {year} MethStreams.ms. All rights reserved.</p>
+    <p>
+      {footerLinks.map(([href, label]) => <a href={href} style="color:#aaa; text-decoration:none; margin:0 10px;">{label}</a>)}
+    </p>
+  </div>
+  {ga && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
+      <script is:inline define:vars={{ ga }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', ga);
+      </script>
+    </>
+  )}
+</footer>
+
+<script is:inline>
+  function toggleMenu() {
+    const menu = document.getElementById("toolbarMenu");
+    menu.classList.toggle("show");
+  }
+</script>

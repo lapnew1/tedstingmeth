@@ -1,0 +1,60 @@
+---
+interface Props {
+  /** Which original navigation bar to render. */
+  variant: "home" | "league" | "page";
+}
+
+const { variant } = Astro.props;
+
+const linkSets: Record<Props["variant"], [string, string][]> = {
+  home: [
+    ["/league/nflstreams/", "NFL"],
+    ["/league/nbastreams/", "NBA"],
+    ["/league/wnbastreams11/", "WNBA"],
+    ["/league/nhlstreams/", "NHL"],
+    ["/league/mlbstreams/", "MLB"],
+    ["/league/mmastreams1/", "MMA"],
+    ["/league/boxingstreams/", "Boxing"],
+    ["/category/wwe-aew/", "WWE/AEW"],
+    ["/league/f1streams/", "F1 "]
+  ],
+  league: [
+    ["/league/nflstreams/", "NFL"],
+    ["/league/nbastreams/", "NBA"],
+    ["/league/wnbastreams11/", "WNBA"],
+    ["/league/nhlstreams/", "NHL"],
+    ["/league/mlbstreams/", "MLB"],
+    ["/league/mmastreams1/", "MMA"],
+    ["/league/boxingstreams/", "Boxing"],
+    ["/league/cfbstreams/", "CFB"],
+    ["/category/wwe-aew/", "WWE/AEW"],
+    ["/league/f1streams/", "F1 "]
+  ],
+  page: [
+    ["/league/soccerstreams/", "Soccer"],
+    ["/league/nflstreams/", "NFL"],
+    ["/league/nbastreams/", "NBA"],
+    ["/league/nhlstreams/", "NHL"],
+    ["/league/mlbstreams/", "MLB"],
+    ["/league/mmastreams1/", "MMA"],
+    ["/league/boxingstreams/", "Boxing"],
+    ["/league/cfbstreams/", "CFB"],
+    ["/category/wwe-aew/", "WWE/AEW"],
+    ["/league/f1streams/", "F1 "]
+  ]
+};
+
+const links = linkSets[variant];
+---
+
+<header class="main-toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-left">
+      <a href="/" class="toolbar-logo"><img src="/img/logo.png" alt="" width="28" height="28" style="height:28px;width:28px;vertical-align:middle;margin-right:8px;border-radius:50%;" />MethStreams</a>
+      <div class="toolbar-toggle" onclick="toggleMenu()">☰</div>
+    </div>
+    <nav class="toolbar-links" id="toolbarMenu">
+      {links.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,20 @@
+---
+import type { LeagueSlug } from "../lib/leagues";
+import type { Match } from "../lib/normalize";
+import { renderCards } from "../lib/render";
+
+interface Props {
+  league: LeagueSlug;
+  matches: Match[];
+}
+
+const { league, matches } = Astro.props;
+const cardsHtml = renderCards(matches);
+---
+
+<div data-schedule-root data-league={league} set:html={cardsHtml}></div>
+
+<script>
+  import { initSchedules } from "../scripts/schedule";
+  initSchedules();
+</script>
