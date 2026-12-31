@@ -52,13 +52,41 @@ export async function fetchBuiltMatchPaths(): Promise<Set<string> | null> {
   }
 }
 
+function isNormalizedMatch(value: unknown): value is Match {
+  if (!value || typeof value !== "object") return false;
+  const m = value as Record<string, unknown>;
+  return (
+    typeof m.id === "string" &&
+    typeof m.title === "string" &&
+    typeof m.startTime === "number" &&
+    typeof m.endTime === "number" &&
+    typeof m.leagueSlug === "string" &&
+    Array.isArray(m.sources)
+  );
+}
+
+/**
+ * Parse the build snapshot served at /data/matches.json. The build writes
+ * already-normalized Match objects (startTime/leagueSlug/sources); raw
+ * ReedStreams feed arrays are still accepted as a fallback shape.
+ */
+export function normalizeSnapshotPayload(payload: unknown): Match[] {
+  const list = Array.isArray(payload)
+    ? payload
+    : payload && typeof payload === "object" && Array.isArray((payload as { matches?: unknown }).matches)
+      ? (payload as { matches: unknown[] }).matches
+      : [];
+  const normalized = list.filter(isNormalizedMatch);
+  if (normalized.length) return normalized;
+  return normalizeMatches(list);
+}
+
 /** Build-time normalized snapshot; used only as a last resort by the fallback player. */
 export async function fetchSnapshotMatches(): Promise<Match[]> {
   try {
     const response = await request("/data/matches.json", 8_000, "no-store");
     if (!response.ok) return [];
-    const data = (await response.json()) as { matches?: unknown };
-    return normalizeMatches(data.matches);
+    return normalizeSnapshotPayload(await response.json());
   } catch {
     return [];
   }

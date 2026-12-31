@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { classifyLeague } from "../src/lib/classify";
 import { normalizeMatch, normalizeMatches, sortMatches, type RawMatch } from "../src/lib/normalize";
+import { normalizeSnapshotPayload } from "../src/lib/client-data";
 import { matchPath, matchSlug, slugify } from "../src/lib/slug";
 import { renderCards } from "../src/lib/render";
 import { LEAGUES, LEAGUE_ALIASES, getLeague } from "../src/lib/leagues";
@@ -90,6 +91,27 @@ describe("normalize", () => {
     const b = normalizeMatch(rawMatch({ id: "early", date: (START - 3600_000) / 1000 }));
     expect(b!.startTime).toBe(START - 3600_000);
     expect(sortMatches([a!, b!]).map((m) => m.id)).toEqual(["early", "late"]);
+  });
+});
+
+describe("snapshot payload (/data/matches.json)", () => {
+  it("accepts already-normalized matches written by the build", () => {
+    const match = normalizeMatch(rawMatch())!;
+    const parsed = normalizeSnapshotPayload({ generatedAt: 1, source: "live", count: 1, matches: [match] });
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].id).toBe("test-match-1");
+    expect(parsed[0].leagueSlug).toBe("nflstreams");
+    expect(parsed[0].sources[0].embedUrl).toBe("https://example.com/embed/1");
+  });
+
+  it("still accepts raw feed records", () => {
+    const parsed = normalizeSnapshotPayload([rawMatch({ id: "raw-1" })]);
+    expect(parsed.map((m) => m.id)).toEqual(["raw-1"]);
+  });
+
+  it("ignores malformed payloads", () => {
+    expect(normalizeSnapshotPayload(null)).toEqual([]);
+    expect(normalizeSnapshotPayload({ matches: "nope" })).toEqual([]);
   });
 });
 
