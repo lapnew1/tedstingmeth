@@ -29,6 +29,7 @@ export function renderCards(matches: Match[], options: CardRenderOptions = {}): 
   const sorted = [...matches].sort((a, b) => a.startTime - b.startTime || a.title.localeCompare(b.title));
   const out: string[] = [];
   let currentDay = "";
+  let cardIndex = 0;
   for (const match of sorted) {
     const day = etDayKey(match.startTime);
     if (day !== currentDay) {
@@ -37,10 +38,13 @@ export function renderCards(matches: Match[], options: CardRenderOptions = {}): 
     }
     const league = getLeague(match.leagueSlug);
     const href = options.hrefFor ? options.hrefFor(match) : matchPath(match);
+    // First cards stay eager (visible at once); later logos lazy-load below the fold.
+    const imgAttrs = cardIndex < 2 ? "" : ' loading="lazy" decoding="async"';
+    cardIndex += 1;
     out.push(
       `  <a class="card" href="${escapeAttr(href)}" data-match-id="${escapeAttr(match.id)}">
     <div class="card-left">
-      <img src="${escapeAttr(league.logo)}" alt="logo">
+      <img src="${escapeAttr(league.logo)}" alt="logo"${imgAttrs}>
       <div class="card-content">
         <div class="card-title">${escapeHtml(match.title)}</div>
         <div class="card-subtitle">

@@ -1,6 +1,7 @@
 ---
 import Header from "../../../components/Header.astro";
 import Favicons from "../../../components/Favicons.astro";
+import Preconnect from "../../../components/Preconnect.astro";
 import SiteScripts from "../../../components/SiteScripts.astro";
 import { SITE } from "../../../lib/site";
 
@@ -30,6 +31,7 @@ const cards: [string, string, string, string][] = [
   <meta property="og:url" content={canonical}>
   <link rel="canonical" href={canonical}>
   <Favicons />
+  <Preconnect ga popunder />
   <link rel="stylesheet" href="/assets/css/index.css">
   <link rel="stylesheet" href="/assets/css/watch.css">
 </head>

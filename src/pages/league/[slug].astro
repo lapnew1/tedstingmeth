@@ -2,6 +2,7 @@
 import Header from "../../components/Header.astro";
 import Favicons from "../../components/Favicons.astro";
 import LeagueFooter from "../../components/LeagueFooter.astro";
+import Preconnect from "../../components/Preconnect.astro";
 import SiteScripts from "../../components/SiteScripts.astro";
 import LeagueSchedule from "../../components/LeagueSchedule.astro";
 import { getMatchesData } from "../../lib/data.server";
@@ -50,6 +51,7 @@ const canonical = canonicalUrl(path);
   <meta name="robots" content="index, follow">
   <link rel="canonical" href={canonical}>
   <Favicons />
+  <Preconnect ga popunder />
   <link rel="stylesheet" href="/assets/css/index.css">
   <link rel="stylesheet" href="/assets/css/watch.css">
 </head>

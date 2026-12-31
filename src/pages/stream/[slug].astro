@@ -1,6 +1,7 @@
 ---
 import Header from "../../components/Header.astro";
 import Favicons from "../../components/Favicons.astro";
+import Preconnect from "../../components/Preconnect.astro";
 import SiteScripts from "../../components/SiteScripts.astro";
 import { getMatchesData } from "../../lib/data.server";
 import { eventDateTimeET } from "../../lib/format";
@@ -36,6 +37,19 @@ const matchData = JSON.stringify({
   sources: match.sources
 }).replace(/</gu, "\\u003c");
 const hasSources = match.sources.length > 0;
+// Origin of the first stream embed (e.g. https://streamer.st) — preconnect hint for the player iframe.
+let streamOrigin = "";
+for (const source of match.sources) {
+  try {
+    const parsed = new URL(source.embedUrl);
+    if (parsed.protocol === "https:" && parsed.origin !== "null") {
+      streamOrigin = parsed.origin;
+      break;
+    }
+  } catch {
+    // ignore invalid embed URLs
+  }
+}
 const year = new Date().getFullYear();
 const chatangoHtml = `<script id="cid0020000321328116804" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 250px;height:100%px;">{"handle":"amethstream","arch":"js","styles":{"a":"C8C8C8","b":100,"c":"000000","d":"000000","k":"C8C8C8","l":"C8C8C8","m":"C8C8C8","p":"10","q":"C8C8C8","r":100,"t":0,"surl":0,"cnrs":"0.35","fwtickm":1}}</script>`;
 ---
@@ -55,6 +69,7 @@ const chatangoHtml = `<script id="cid0020000321328116804" data-cfasync="false" a
   <link rel="canonical" href={canonical}>
   <meta name="robots" content="index, follow">
   <Favicons />
+  <Preconnect popunder stream streamOrigin={streamOrigin} />
   <link rel="stylesheet" href="/assets/css/watch.css">
   <style is:inline>
     .link-selector a {

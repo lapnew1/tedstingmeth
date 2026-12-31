@@ -1,6 +1,7 @@
 ---
 import Header from "../../components/Header.astro";
 import Favicons from "../../components/Favicons.astro";
+import Preconnect from "../../components/Preconnect.astro";
 import SiteScripts from "../../components/SiteScripts.astro";
 import { canonicalUrl } from "../../lib/site";
 
@@ -20,6 +21,7 @@ const canonical = canonicalUrl(path);
   <meta property="og:url" content={canonical}>
   <link rel="canonical" href={canonical}>
   <Favicons />
+  <Preconnect popunder stream />
   <link rel="stylesheet" href="/assets/css/watch.css">
   <style is:inline>
     .link-selector a {

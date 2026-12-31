@@ -164,6 +164,7 @@ describe("league configuration", () => {
       "public/android-chrome-512x512.png",
       "public/site.webmanifest",
       "public/img/logo.png",
+      "public/img/logo.webp",
       "public/img/meth.png",
       "public/img/icon.png",
       "brand/methstreams-logo-master.png"
@@ -175,6 +176,43 @@ describe("league configuration", () => {
       "/android-chrome-192x192.png",
       "/android-chrome-512x512.png"
     ]);
+  });
+
+  it("adds page-type specific preconnect hints and keeps acscdn off the homepage", () => {
+    const root = path.resolve(__dirname, "..");
+    const comp = readFileSync(path.join(root, "src/components/Preconnect.astro"), "utf8");
+    for (const marker of [
+      "https://s10.histats.com",
+      "https://www.googletagmanager.com",
+      "https://acscdn.com",
+      "https://reedstreams.pk",
+      "https://platform-api.sharethis.com",
+      "https://st.chatango.com"
+    ]) {
+      expect(comp).toContain(marker);
+    }
+    const read = (rel: string) => readFileSync(path.join(root, rel), "utf8");
+    expect(read("src/pages/index.astro")).toMatch(/<Preconnect ga popunder=\{false\} \/>/);
+    expect(read("src/pages/league/[slug].astro")).toContain("<Preconnect ga popunder />");
+    expect(read("src/pages/category/wwe-aew/index.astro")).toContain("<Preconnect ga popunder />");
+    expect(read("src/pages/stream/[slug].astro")).toMatch(/<Preconnect popunder stream streamOrigin=\{streamOrigin\} \/>/);
+    expect(read("src/pages/watch/index.astro")).toContain("<Preconnect popunder stream />");
+    expect(read("src/pages/404.astro")).toContain("<Preconnect popunder />");
+    // Header uses the small WebP logo
+    expect(read("src/components/Header.astro")).toContain('src="/img/logo.webp"');
+  });
+
+  it("lazy-loads card logos after the first two cards", () => {
+    const a = normalizeMatch(rawMatch({ id: "one" }))!;
+    const b = normalizeMatch(rawMatch({ id: "two" }))!;
+    const c = normalizeMatch(rawMatch({ id: "three" }))!;
+    const html = renderCards([a, b, c]);
+    const imgs = html.match(/<img [^>]*alt="logo"[^>]*>/g) ?? [];
+    expect(imgs).toHaveLength(3);
+    expect(imgs[0]).not.toContain("loading=");
+    expect(imgs[1]).not.toContain("loading=");
+    expect(imgs[2]).toContain('loading="lazy"');
+    expect(imgs[2]).toContain('decoding="async"');
   });
 
   it("injects Histats sitewide and Adcash pop-under everywhere except the homepage", () => {

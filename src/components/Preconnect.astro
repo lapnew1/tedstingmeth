@@ -1,0 +1,32 @@
+---
+/**
+ * Preconnect / dns-prefetch hints for third-party origins contacted at or near
+ * page load. Hints are page-type specific and kept to a handful per page:
+ *  - s10.histats.com: Histats (every page)
+ *  - googletagmanager.com: Google Analytics gtag (home, league, category pages)
+ *  - acscdn.com: Adcash pop-under (all pages EXCEPT the homepage)
+ *  - reedstreams.pk / sharethis / chatango / first stream embed host: match pages + /watch/
+ */
+interface Props {
+  /** Google Analytics (gtag) is used on the home, league and category pages. */
+  ga?: boolean;
+  /** Adcash pop-under origins (all pages except the homepage). */
+  popunder?: boolean;
+  /** ReedStreams API + ShareThis + Chatango (match pages and /watch/). */
+  stream?: boolean;
+  /** Origin of the match's first stream embed (e.g. https://streamer.st), known at build time. */
+  streamOrigin?: string;
+}
+
+const { ga = false, popunder = false, stream = false, streamOrigin = "" } = Astro.props;
+---
+
+<link rel="preconnect" href="https://s10.histats.com" />
+{ga && <link rel="preconnect" href="https://www.googletagmanager.com" />}
+{ga && <link rel="dns-prefetch" href="https://www.google-analytics.com" />}
+{popunder && <link rel="preconnect" href="https://acscdn.com" />}
+{stream && <link rel="preconnect" href="https://reedstreams.pk" crossorigin="anonymous" />}
+{stream && <link rel="dns-prefetch" href="https://reedstreams.st" />}
+{stream && <link rel="preconnect" href="https://platform-api.sharethis.com" />}
+{stream && <link rel="preconnect" href="https://st.chatango.com" />}
+{stream && streamOrigin && <link rel="preconnect" href={streamOrigin} />}

@@ -38,6 +38,13 @@ def save_png(img: Image.Image, rel: str) -> None:
     print(f"  {rel:36} {dest.stat().st_size:>7} bytes  ({img.width}x{img.height})")
 
 
+def save_webp(img: Image.Image, rel: str, quality: int = 88) -> None:
+    dest = PUBLIC / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    img.save(dest, format="WEBP", quality=quality, method=6)
+    print(f"  {rel:36} {dest.stat().st_size:>7} bytes  ({img.width}x{img.height}, webp q{quality})")
+
+
 def main() -> int:
     if not SRC.exists():
         print(f"missing source image: {SRC}", file=sys.stderr)
@@ -59,7 +66,8 @@ def main() -> int:
 
     print("Logo PNGs:")
     save_png(render(master, 512), "img/meth.png")       # home og:image + Organization logo
-    save_png(render(master, 256), "img/logo.png")       # header brand mark
+    save_png(render(master, 256), "img/logo.png")       # full-size brand mark
+    save_webp(render(master, 96), "img/logo.webp", 88)  # lightweight header brand mark (28px @3x)
     save_png(render(master, 192), "img/icon.png")       # legacy icon path
 
     print("Favicons / app icons:")
