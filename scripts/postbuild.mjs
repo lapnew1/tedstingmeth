@@ -169,13 +169,29 @@ async function htmlFiles(dir) {
 
 const pages = await htmlFiles(dist);
 const banned = [
-  ["histats", /histats/iu],
-  ["aclib pop-under", /aclib|runPop\s*\(/u],
   ["old inline ad blob", /ZpQw9XkLmN8c3vR3/u],
   ["Cloudflare rocket loader", /rocket-loader|__cfRLUnblockHandlers|data-cf-settings/iu],
   ["Cloudflare insights beacon", /cloudflareinsights/iu]
 ];
+// Required third-party scripts (site.settings-like hardcoded snippets in SiteScripts.astro):
+//  - Histats tracking must be on every rendered page (including the homepage).
+//  - Adcash pop-under (aclib) must be on every rendered page EXCEPT the homepage.
+const histatsMarkers = [
+  "Histats.start",
+  "1,5068826,4,0,0,0,00010000",
+  "//s10.histats.com/js15_as.js",
+  "//sstatic1.histats.com/0.gif?5068826&101"
+];
+const popunderMarkers = [
+  'id="aclib"',
+  "//acscdn.com/script/aclib.js",
+  "aclib.runPop",
+  "zoneId: '12576358'"
+];
 let oversized = 0;
+let histatsPages = 0;
+let popunderPages = 0;
+let homepageHasPopunder = false;
 const currentYear = new Date().getFullYear();
 for (const file of pages) {
   const html = await readFile(file, "utf8");
@@ -190,9 +206,29 @@ for (const file of pages) {
     if (Number(copyMatch[1]) !== currentYear) {
       fail(`stale footer copyright year ${copyMatch[1]} in ${rel} (expected ${currentYear})`);
     }
+
+    // Histats on every rendered page
+    for (const marker of histatsMarkers) {
+      if (!html.includes(marker)) fail(`Histats snippet incomplete/missing in ${rel} (missing: ${marker})`);
+    }
+    histatsPages += 1;
+
+    // Adcash pop-under everywhere except the homepage
+    if (rel === "index.html") {
+      if (/aclib|acscdn|runPop|12576358/u.test(html)) {
+        homepageHasPopunder = true;
+        fail("Adcash pop-under (aclib) must NOT be present on the homepage (index.html)");
+      }
+    } else {
+      for (const marker of popunderMarkers) {
+        if (!html.includes(marker)) fail(`Adcash pop-under snippet missing in ${rel} (missing: ${marker})`);
+      }
+      popunderPages += 1;
+    }
   }
   if (rel.startsWith("stream/") && html.length > 200_000) oversized += 1;
 }
+if (homepageHasPopunder) fail("pop-under leaked into the homepage");
 if (existsSync(path.join(dist, "_astro"))) {
   for (const name of await readdir(path.join(dist, "_astro"))) {
     if (!name.endsWith(".js")) continue;
@@ -205,7 +241,8 @@ if (existsSync(path.join(dist, "_astro"))) {
 
 console.log(
   `[postbuild] OK — ${urlEntries.length} sitemap URLs validated (${sitemapMatchPaths.length} match pages, 15 league pages), ` +
-    `${pages.length} HTML pages checked, footer year ${currentYear} on every page, redirects OK, no ad/Cloudflare code found, ` +
-    `CNAME ${cname}, origin ${ORIGIN}.`
+    `${pages.length} HTML pages checked, footer year ${currentYear} on every page, redirects OK, ` +
+    `Histats on ${histatsPages} pages, Adcash pop-under on ${popunderPages} pages (not on homepage), ` +
+    `no old ad blob / Cloudflare rocket-loader in build, CNAME ${cname}, origin ${ORIGIN}.`
 );
 if (oversized) console.warn(`[postbuild] warning: ${oversized} match pages are larger than 200 KB`);

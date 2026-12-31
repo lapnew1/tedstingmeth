@@ -1,6 +1,7 @@
 ---
 import Header from "../../components/Header.astro";
 import Favicons from "../../components/Favicons.astro";
+import SiteScripts from "../../components/SiteScripts.astro";
 import { getMatchesData } from "../../lib/data.server";
 import { eventDateTimeET } from "../../lib/format";
 import { getLeague } from "../../lib/leagues";
@@ -156,5 +157,6 @@ const chatangoHtml = `<script id="cid0020000321328116804" data-cfasync="false" a
   import { initStreamPlayers } from "../../scripts/player";
   initStreamPlayers();
 </script>
+<SiteScripts />
 </body>
 </html>

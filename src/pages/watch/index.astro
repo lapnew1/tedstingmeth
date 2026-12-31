@@ -1,6 +1,7 @@
 ---
 import Header from "../../components/Header.astro";
 import Favicons from "../../components/Favicons.astro";
+import SiteScripts from "../../components/SiteScripts.astro";
 import { canonicalUrl } from "../../lib/site";
 
 const path = "/watch/";
@@ -88,5 +89,6 @@ const canonical = canonicalUrl(path);
   import { initWatchPage } from "../../scripts/watch";
   initWatchPage();
 </script>
+<SiteScripts />
 </body>
 </html>

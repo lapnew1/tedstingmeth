@@ -1,6 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Favicons from "../components/Favicons.astro";
+import SiteScripts from "../components/SiteScripts.astro";
 import { SITE } from "../lib/site";
 
 const ga = SITE.googleAnalyticsId;
@@ -192,5 +193,6 @@ const footerLinks: [string, string][] = [
     menu.classList.toggle("show");
   }
 </script>
+<SiteScripts popunder={false} />
 </body>
 </html>

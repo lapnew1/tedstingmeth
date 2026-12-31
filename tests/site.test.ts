@@ -177,6 +177,32 @@ describe("league configuration", () => {
     ]);
   });
 
+  it("injects Histats sitewide and Adcash pop-under everywhere except the homepage", () => {
+    const root = path.resolve(__dirname, "..");
+    const comp = readFileSync(path.join(root, "src/components/SiteScripts.astro"), "utf8");
+    for (const marker of [
+      "1,5068826,4,0,0,0,00010000",
+      "//s10.histats.com/js15_as.js",
+      "//sstatic1.histats.com/0.gif?5068826&101",
+      'id="aclib"',
+      "//acscdn.com/script/aclib.js",
+      "zoneId: '12576358'"
+    ]) {
+      expect(comp).toContain(marker);
+    }
+    const home = readFileSync(path.join(root, "src/pages/index.astro"), "utf8");
+    expect(home).toMatch(/<SiteScripts\s+popunder=\{false\}\s*\/>/);
+    for (const rel of [
+      "src/pages/league/[slug].astro",
+      "src/pages/stream/[slug].astro",
+      "src/pages/category/wwe-aew/index.astro",
+      "src/pages/watch/index.astro",
+      "src/pages/404.astro"
+    ]) {
+      expect(readFileSync(path.join(root, rel), "utf8")).toContain("<SiteScripts />");
+    }
+  });
+
   it("footers use the current year dynamically and never a hardcoded year", () => {
     const root = path.resolve(__dirname, "..");
     const files = [

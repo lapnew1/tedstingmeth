@@ -2,6 +2,7 @@
 import Header from "../../components/Header.astro";
 import Favicons from "../../components/Favicons.astro";
 import LeagueFooter from "../../components/LeagueFooter.astro";
+import SiteScripts from "../../components/SiteScripts.astro";
 import LeagueSchedule from "../../components/LeagueSchedule.astro";
 import { getMatchesData } from "../../lib/data.server";
 import { LEAGUES, LEAGUE_ALIASES, getLeague, type LeagueSlug } from "../../lib/leagues";
@@ -72,5 +73,6 @@ const canonical = canonicalUrl(path);
   </aside>
 </div>
 <LeagueFooter />
+<SiteScripts />
 </body>
 </html>
